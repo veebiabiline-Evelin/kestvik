@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174638">
+  <meta name="description" content="Leia või anna tasuta kasutatud esemeid Tartus.">
+  <title>KESTVIK — asjad uuele ringile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#hero" aria-label="KESTVIK avaleht"><img class="brand-logo" src="logo-cropped.png" alt="KESTVIK"></a>
+    <nav class="main-nav" aria-label="Põhinavigatsioon">
+      <a href="#esemed">Leia ese</a>
+      <a href="#kuhu">Kuhu viia?</a>
+      <a class="nav-cta" href="#lisa">Anna ese ära <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ava menüü" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero page" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TASUTA ESEMED TARTUS</p>
+        <h1>KESTVIK</h1>
+        <p class="hero-tagline">Ühe prügi, teise aare</p>
+        <p class="hero-intro">Anna kasutuskõlblik ese tasuta edasi või leia endale sobiv ese. Kui esemele uut omanikku ei leia, leia ise koht, kuhu see viia.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#esemed">Leia tasuta ese <span>↗</span></a><a class="button button-light" href="#lisa">Anna ese ära</a></div>
+      </div>
+    </section>
+
+    <section class="browse-section page" id="esemed" aria-labelledby="browse-title">
+      <div class="results-bar">
+        <div class="results-copy"><strong>Viimati lisatud kuulutused</strong><span id="result-count">Kuulutusi pole veel lisatud</span></div>
+        <div class="results-actions">
+          <div class="view-switch" role="group" aria-label="Kuulutuste vaade">
+            <button type="button" id="normal-view" aria-pressed="true">Tavavaade</button>
+            <button type="button" id="viewer-view" aria-pressed="false">Vaatajavaade</button>
+          </div>
+          <button class="map-toggle" id="map-toggle" type="button" aria-controls="list-map-panel" aria-expanded="false">⌖ <span>Vaata kaardil</span></button>
+        </div>
+      </div>
+      <p class="listings-message" id="listings-message" role="status" hidden></p>
+      <div class="listing-layout" id="listing-layout"><div class="listing-grid" id="listing-grid"></div><aside class="map-panel" id="list-map-panel" aria-label="Kuulutused kaardil" hidden>
+        <div class="map-actions">
+          <button class="button button-dark" id="map-add" type="button" aria-pressed="false">Lisa kuulutus kaardilt</button>
+          <button class="mini-link" id="map-center-point" type="button" hidden>Märgi kaardi keskpunkt</button>
+        </div>
+        <p class="map-caption" id="map-instructions" role="status">Kaart näitab ligikaudseid asukohti.</p>
+        <div id="list-map" aria-label="Kuulutused piirkondade kaardil"></div>
+      </aside></div>
+      <div class="browse-search"><div class="section-heading listing-heading"><div><h2 id="browse-title">Leia omale soovitud ese</h2></div><a class="button button-outline" href="#lisa">+ Lisa kuulutus</a></div>
+        <form class="filters" id="filters">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Otsi eset märksõna järgi" aria-label="Otsi eset märksõna järgi"><kbd>⌘ K</kbd></label>
+          <label><span class="sr-only">Kategooria</span><select id="filter-category"><option value="">Kõik kategooriad</option></select></label>
+          <label><span class="sr-only">Piirkond</span><select id="filter-area"><option value="">Kõik piirkonnad</option></select></label>
+        </form>
+      </div>
+      <div class="category-after"><div class="section-heading"><div><h3 id="category-title">Otsi kategooria järgi</h3></div><a class="text-link" href="#lisa">Lisa ise <span>→</span></a></div><div class="category-grid" id="category-grid"></div></div>
+    </section>
+
+    <section class="how-section page">
+      <div><p class="eyebrow">LIHTNE JA TASUTA</p><h2>Hea asi liigub<br>inimeselt inimesele.</h2><p>KESTVIK aitab kohalikel inimestel kokku saada. Eseme üleandmise aja, koha ja tingimused lepite omavahel kokku.</p><p class="legal-note">KESTVIK vahendab kuulutusi, kuid ei vastuta kasutajatevahelise kokkuleppe täitmise ega eseme seisukorra eest.</p></div>
+      <div class="steps"><article><span>01</span><div><h3>Lisa kuulutus</h3><p>Kirjelda eset, lisa foto ja vali piirkond.</p></div></article><article><span>02</span><div><h3>Leia sobiv ese</h3><p>Otsi kategooria ja piirkonna järgi.</p></div></article><article><span>03</span><div><h3>Võta pakkujaga ühendust</h3><p>Leppige ise kokku, kuidas ese uue omaniku leiab.</p></div></article></div>
+    </section>
+
+    <section class="destination-section" id="kuhu"><div class="page">
+      <div class="section-heading"><div><p class="eyebrow">KUI UUT OMANIKKU EI LEIDU</p><h2 id="places-heading">Leia sobiv vastuvõtukoht</h2><p class="section-intro">Vali eseme liik ja vaata, kus seda Tartus vastu võetakse.</p></div></div>
+      <div class="destination-controls"><label for="place-category">Mis tüüpi ese sul on?</label><select id="place-category"><option value="">Vali eseme kategooria</option></select><label class="condition-inline" for="item-condition">Eseme seisukord</label><select id="item-condition"><option value="good">Kasutuskõlblik ja puhas</option><option value="worn">Kasutusjälgedega, kuid kasutatav</option><option value="damaged">Katkine või määrdunud</option></select></div>
+      <p class="routing-note" id="routing-note" tabindex="-1">Vali kategooria, et näha sobivaid taaskasutuskohti.</p>
+      <div class="place-grid" id="place-grid"></div>
+      <p class="fine-print">Enne kohale minekut kontrolli alati vastuvõtukoha ametlikku infot. KESTVIK vahendab infot ega korralda esemete vastuvõttu.</p>
+    </div></section>
+
+    <section class="add-section page" id="lisa"><div class="add-copy"><p class="eyebrow">ANNA ASJADELE UUS VÕIMALUS</p><h2>Järgmine ring<br>algab sinust.</h2><p>Lisa kuulutus ja kirjelda eset ausalt. Vali piirkond või märgi kaardile ligikaudne üleandmiskoht. Lisa oma telefon või e-posti aadress, et huviline saaks sinuga ühendust võtta.</p><div class="privacy-callout"><span>↗</span><p>Kohtumise ja üleandmise lepivad kokku kasutajad ise. KESTVIK ei korralda ega taga tehingut.</p></div></div>
+      <form class="listing-form" id="listing-form">
+        <div class="form-title"><div><p class="eyebrow">KUULUTUSE ANDMED</p><h3 id="listing-form-title">Lisa kuulutus</h3></div><span class="required-note">* kohustuslik</span></div>
+        <div class="form-row"><label>Eseme nimi *<input name="name" required maxlength="70" placeholder="Näiteks puidust söögitool"></label><label>Kategooria *<select name="category" id="form-category" required><option value="">Vali kategooria</option></select></label></div>
+        <label>Kirjeldus *<textarea name="description" required maxlength="500" rows="3" placeholder="Kirjelda eset ja selle seisukorda"></textarea></label>
+        <div class="form-row"><label>Eseme seisukord *<select name="condition" required><option value="">Vali seisukord</option><option value="good">Hea, puhas ja kasutuskõlblik</option><option value="worn">Kasutusjälgedega, kuid kasutatav</option><option value="damaged">Katkine või määrdunud</option></select></label><label>Piirkond *<select name="area" id="form-area" required><option value="">Vali piirkond</option></select></label></div>
+        <p class="field-hint condition-help" id="condition-help">Vali seisukord ausalt. Katkist või määrdunud eset kuulutusena ei avaldata; näitame sobivaid jäätmejaama juhiseid.</p>
+        <a class="damaged-route" id="damaged-route" href="#kuhu" hidden>Vaata jäätmejaama suunamist →</a>
+        <fieldset class="listing-location">
+          <legend>Asukoht kaardil</legend>
+          <p class="field-hint">Märgi punkt kaardil või otsi aadressi. Kuulutusel kuvatakse ligikaudne punkt.</p>
+          <label for="address-input">Otsi aadressi</label>
+          <div class="address-entry">
+            <input id="address-input" name="address" type="search" maxlength="120" autocomplete="off" placeholder="Näiteks Riia 11, Tartu">
+            <button type="button" class="button button-outline" id="address-button">Otsi</button>
+          </div>
+          <p class="field-hint" id="address-status" role="status"></p>
+          <ul class="address-results" id="address-results"></ul>
+          <p class="field-hint address-credit">Aadressiandmed <a href="https://geoportaal.maaruum.ee/est/teenused/integreeritav-aadressiotsing-in-ads-p504.html" target="_blank" rel="noopener noreferrer">Maa- ja Ruumiamet, In-ADS</a></p>
+          <div id="form-map" aria-label="Kuulutuse asukoha valimine"></div>
+          <div class="location-actions">
+            <button type="button" class="mini-link" id="form-center-point">Märgi kaardi keskpunkt</button>
+            <button type="button" class="mini-link" id="clear-point" hidden>Eemalda punkt</button>
+          </div>
+          <p class="field-hint" id="point-status" role="status">Punktita kuulutust kuvatakse piirkonna keskpunktis.</p>
+        </fieldset>
+        <label>Kättesaamise aeg<input name="pickupTime" maxlength="100" placeholder="Näiteks tööpäeviti pärast kella 17"></label>
+        <label>Foto<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="field-hint">JPG, PNG või WebP, kuni 5 MB.</span></label>
+        <img class="current-listing-photo" id="current-photo" alt="Kuulutuse praegune foto" hidden>
+        <label class="consent" id="remove-photo-row" hidden><input name="removePhoto" type="checkbox"><span>Eemalda praegune foto</span></label>
+        <label>Nimi *<input name="contactName" required maxlength="60" autocomplete="name"></label>
+        <div class="form-row"><label>Telefoninumber<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+372 …"></label><label>E-posti aadress<input name="email" type="email" maxlength="100" autocomplete="email" placeholder="nimi@näide.ee"></label></div>
+        <p class="field-hint">Lisa vähemalt üks kontaktiviis. Huviline näeb kontaktandmeid ainult „Soovin seda eset“ valides.</p>
+        <label class="consent"><input name="consent" type="checkbox" required><span>Nõustun, et minu esitatud andmete alusel võetakse minuga ühendust. *</span></label>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <div class="form-actions"><button class="button button-dark submit-button" id="listing-submit" type="submit"><span id="submit-label">Avalda kuulutus</span><span aria-hidden="true">↗</span></button><button class="button button-outline" id="cancel-edit" type="button" hidden>Loobu muutmisest</button></div>
+
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#hero"><img class="brand-logo" src="logo-cropped.png" alt="KESTVIK"><span class="footer-tagline">Ühe prügi,<br>teise aare</span></a><p class="footer-contact"><a href="mailto:tahtevelin@gmail.com">tahtevelin@gmail.com</a></p><a href="#kuhu">Kuhu viia? <span>↗</span></a><small>© 2026 KESTVIK · Tasuta kohalik korduskasutus</small></footer>
+
+  <dialog class="contact-dialog" id="contact-dialog"><button class="dialog-close" id="dialog-close" aria-label="Sulge">×</button><p class="eyebrow">VÕTA ÜHENDUST</p><h2 id="contact-title">Soovin seda eset</h2><p>Võta pakkujaga otse ühendust ja leppige üleandmine omavahel kokku.</p><div id="contact-details"></div><p class="fine-print">KESTVIK vahendab kuulutusi, kuid ei vastuta kasutajatevahelise kokkuleppe täitmise ega eseme seisukorra eest.</p></dialog>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="listing-map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
